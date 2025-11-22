@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>Password Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="generator-card">
+            <div class="header">
+                <h1><i class="fas fa-shield-alt"></i> Password Generator</h1>
+                <p>Create secure passwords with customizable options</p>
+            </div>
+
+            <div class="password-display">
+                <input type="text" id="passwordOutput" readonly placeholder="Generated password will appear here">
+                <button id="copyBtn" class="copy-btn" title="Copy to clipboard">
+                    <i class="fas fa-copy"></i>
+                </button>
+            </div>
+
+            <div class="controls">
+                <div class="length-control">
+                    <label for="lengthSlider">Password Length: <span id="lengthValue">12</span></label>
+                    <div class="slider-container">
+                        <input type="range" id="lengthSlider" min="4" max="50" value="12">
+                        <input type="number" id="lengthInput" min="4" max="50" value="12" placeholder="nothing">
+                    </div>
+                </div>
+
+                <div class="options-grid">
+                    <div class="option-item">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="includeUppercase" placeholder="nothing" checked>
+                            <span class="slider"></span>
+                        </label>
+                        <span class="option-label">
+                            <i class="fas fa-font"></i>
+                            Uppercase Letters (A-Z)
+                        </span>
+                    </div>
+
+                    <div class="option-item">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="includeLowercase" placeholder="nothing" checked>
+                            <span class="slider"></span>
+                        </label>
+                        <span class="option-label">
+                            <i class="fas fa-font"></i>
+                            Lowercase Letters (a-z)
+                        </span>
+                    </div>
+
+                    <div class="option-item">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="includeNumbers" placeholder="nothing" checked>
+                            <span class="slider"></span>
+                        </label>
+                        <span class="option-label">
+                            <i class="fas fa-hashtag"></i>
+                            Numbers (0-9)
+                        </span>
+                    </div>
+
+                    <div class="option-item">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="includeSymbols" placeholder="nothing">
+                            <span class="slider"></span>
+                        </label>
+                        <span class="option-label">
+                            <i class="fas fa-at"></i>
+                            Symbols (!@#$%^&*)
+                        </span>
+                    </div>
+                </div>
+
+                <button id="generateBtn" class="generate-btn">
+                    <i class="fas fa-sync-alt"></i>
+                    Generate Password
+                </button>
+            </div>
+
+            <div class="strength-indicator">
+                <div class="strength-label">Password Strength:</div>
+                <div class="strength-bar">
+                    <div id="strengthFill" class="strength-fill"></div>
+                </div>
+                <div id="strengthText" class="strength-text">Medium</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="copyNotification" class="copy-notification">
+        <i class="fas fa-check"></i>
+        Password copied to clipboard!
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
